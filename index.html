@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
     <!-- Core theme CSS -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
   </head>
 
   <body>
@@ -50,9 +50,9 @@
           </a>
         </div>
         <div class="popup-quote">
-          Grab your towel and don't panic
+          Grab your <a class="towel" href="https://sergiosjs.github.io/pdf-quickedit/" target="_blank" rel="noopener noreferrer nofollow" tabindex="-1">towel</a> and don't panic
         </div>
-        <a class="popup-close" href="#" aria-label="Fechar" onclick="event.preventDefault(); history.replaceState(null, '', location.pathname + location.search);">&times;</a>
+        <a class="popup-close" href="#" aria-label="Fechar">&times;</a>
       </div>
     </div>
 
@@ -61,6 +61,10 @@
     </div>
 
     <div id="links">
+      <a class="link link-kofi" href="https://ko-fi.com/meioorc" target="_blank" rel="noopener noreferrer">
+        <i class="fa fa-coffee">&nbsp;</i>Me apoie no Ko-fi
+      </a>
+
       <div class="link-section">
         <div class="section-title">Social</div>
         <a class="link" href="https://www.youtube.com/@meioorc" target="_blank" rel="noopener noreferrer">
@@ -94,9 +98,6 @@
         </a>
         <a class="link" href="https://sergiosjs.github.io/random-magic/" target="_blank" rel="noopener noreferrer">
           <i class="fa fa-shield-alt">&nbsp;</i>Random - Magic TCG
-        </a>
-        <a class="link" href="https://sergiosjs.github.io/pdf-quickedit/" target="_blank" rel="noopener noreferrer">
-          <i class="fa fa-file-pdf">&nbsp;</i>PDF QuickEdit - Editor de PDF
         </a>
       </div>
 
@@ -155,5 +156,31 @@
     </div>
 
     <script src="assets/dice-animation.js"></script>
+    <script>
+      const popup = document.getElementById('popup');
+      const avatar = document.getElementById('profilePicture');
+      const closeButton = popup.querySelector('.popup-close');
+
+      function closePopup() {
+        if (!popup.classList.contains('open')) return;
+        popup.classList.remove('open');
+        avatar.focus({ preventScroll: true });
+      }
+
+      avatar.addEventListener('click', (event) => {
+        event.preventDefault();
+        popup.classList.add('open');
+      });
+      closeButton.addEventListener('click', (event) => {
+        event.preventDefault();
+        closePopup();
+      });
+      popup.addEventListener('click', (event) => {
+        if (event.target === popup) closePopup();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closePopup();
+      });
+    </script>
   </body>
 </html>

@@ -14,9 +14,9 @@ body {
     min-height: 100vh;
     font-family: var(--font);
     background: radial-gradient(ellipse at bottom, var(--bgColor) 0%, var(--bgColor2) 100%);
-    opacity: 0;
     animation: 1s ease-out var(--delay) 1 transitionAnimation;
-    animation-fill-mode: forwards;
+    /* Not "forwards": a lasting transform would make the fixed popup centre on the page, not the window */
+    animation-fill-mode: backwards;
     background-repeat: no-repeat;
     background-size: cover;
     position: relative;
@@ -123,6 +123,26 @@ body {
     color: var(--bgColor);
 }
 
+.link-kofi {
+    background-color: #ffc94d;
+    border-color: #ffc94d;
+    color: var(--bgColor);
+    font-size: 1.15rem;
+    font-weight: bold;
+    padding: 14px 10px;
+}
+
+/* Hidden link: looks like the rest of the quote */
+.towel {
+    /* Larger tap area without moving the text */
+    padding: 14px 10px;
+    margin: -14px -10px;
+    color: inherit;
+    text-decoration: none;
+    cursor: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
 #hashtag {
     position: relative;
     padding-bottom: 20px;
@@ -196,12 +216,12 @@ body {
     height: 100%;
 }
 
-.overlay:target {
+.overlay.open {
     visibility: visible;
     opacity: 1;
 }
 
-.overlay:target .popup {
+.overlay.open .popup {
     transform: scale(1);
     top: 0;
 }
